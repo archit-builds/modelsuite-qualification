@@ -35,16 +35,16 @@ const SubmissionsPage = () => {
     <div className="flex min-h-screen bg-bg-dark">
       <Sidebar />
 
-      <main className="ml-60 flex-1 px-10 py-9">
+      <main className="w-full md:ml-60 flex-1 min-w-0 overflow-hidden px-4 py-6 md:px-10 md:py-9">
 
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-8 pl-10 md:pl-0">
           <h1 className="text-[26px] font-bold tracking-tight text-text-primary">Submissions</h1>
           <p className="mt-1 text-sm text-text-muted">Review talent submissions and approve or reject them.</p>
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-4 gap-4 mb-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
           {[
             { label: 'Total',    value: submissions.length, color: 'text-text-primary' },
             { label: 'Pending',  value: pending,            color: 'text-info'         },
@@ -59,8 +59,8 @@ const SubmissionsPage = () => {
         </div>
 
         {/* Table */}
-        <div className="bg-bg-card border border-border rounded-xl overflow-hidden">
-          <div className="flex items-center justify-between px-6 py-5 border-b border-border">
+        <div className="bg-bg-card border border-border rounded-xl overflow-clip">
+          <div className="flex items-center justify-between px-4 md:px-6 py-5 border-b border-border">
             <h2 className="text-[16px] font-semibold text-text-primary">All Submissions</h2>
             
             <span className="text-[12px] text-text-faint bg-bg-input border border-border px-2.5 py-1 rounded-full">

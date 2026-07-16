@@ -1,6 +1,5 @@
 import { deleteTask } from '../../api/tasks';
 
-/* ── SVG Action Icons ── */
 const IconEdit = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M11 4l5 5M3 16l1-4L14 2a2 2 0 012.83 0l1.17 1.17A2 2 0 0118 5.17L8 15l-4 1z"/>
@@ -13,18 +12,18 @@ const IconDelete = () => (
   </svg>
 );
 
-/* ── Avatar color map ── */
 const AVATAR_COLORS = [
   'linear-gradient(135deg,#3B82F6,#2563EB)',
   'linear-gradient(135deg,#8B5CF6,#7C3AED)',
   'linear-gradient(135deg,#10B981,#059669)',
   'linear-gradient(135deg,#F59E0B,#D97706)',
 ];
-const getAvatarGradient = (name = '') => AVATAR_COLORS[name.charCodeAt(0) % AVATAR_COLORS.length];
 
-/* ── Date formatter ── */
+const getAvatarGradient = (name = '') =>
+  AVATAR_COLORS[name.charCodeAt(0) % AVATAR_COLORS.length];
+
 const fmtDate = (raw) => {
-  if (!raw) return '—';
+  if (!raw) return '-';
   try {
     const d = new Date(raw);
     if (isNaN(d)) return raw;
@@ -32,7 +31,6 @@ const fmtDate = (raw) => {
   } catch { return raw; }
 };
 
-/* ── Status badge class ── */
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
   Claimed:   'status-badge-Claimed',
@@ -54,7 +52,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
   if (tasks.length === 0) {
     return (
-      <div className="py-20 text-center" style={{ color: 'rgba(255,255,255,0.3)', fontSize: '14px' }}>
+      <div className="py-20 text-center" style={{ color: 'var(--theme-text-faint)', fontSize: '14px' }}>
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"
           style={{ margin: '0 auto 12px', opacity: 0.3 }} strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="3"/>
@@ -66,16 +64,16 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse" style={{ fontSize: '13.5px' }}>
+    <div className="overflow-x-auto w-full min-w-0">
+      <table className="admin-tasks-table w-full border-collapse" style={{ fontSize: '13.5px' }}>
         <thead>
           <tr>
-            <th className="table-th">Title</th>
-            <th className="table-th">Status</th>
-            <th className="table-th">Assigned To</th>
-            <th className="table-th">Due Date</th>
-            <th className="table-th">Created</th>
-            <th className="table-th">Actions</th>
+            <th className="table-th task-title-col">Title</th>
+            <th className="table-th task-status-col">Status</th>
+            <th className="table-th task-assignee-col">Assigned To</th>
+            <th className="table-th task-date-col">Due Date</th>
+            <th className="table-th task-date-col">Created</th>
+            <th className="table-th task-actions-col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -84,31 +82,28 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
               className="table-row table-row-animate"
               style={{ animationDelay: `${i * 0.05}s` }}>
 
-              {/* Title + description */}
-              <td className="table-td" style={{ maxWidth: '260px' }}>
-                <span className="block font-semibold truncate"
-                  style={{ color: '#E5E2E1', fontFamily: 'Inter, sans-serif', marginBottom: '2px' }}>
-                  {task.title || '—'}
+              <td className="table-td task-text-cell">
+                <span className="task-cell-primary block font-semibold truncate"
+                  style={{ color: 'var(--theme-text-primary)', fontFamily: 'Inter, sans-serif', marginBottom: '2px' }}>
+                  {task.title || '-'}
                 </span>
                 {task.description && (
-                  <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
+                  <span className="task-cell-secondary block truncate" style={{ color: 'var(--theme-text-muted)', fontSize: '12px' }}>
                     {task.description}
                   </span>
                 )}
               </td>
 
-              {/* Status badge */}
               <td className="table-td">
                 <span className={`inline-block px-2.5 py-[3px] rounded-full text-[11.5px] font-medium ${STATUS_CLASS[task.status] || 'status-badge-Open'}`}
                   style={{ fontFamily: 'Inter, sans-serif' }}>
-                  {task.status || '—'}
+                  {task.status || '-'}
                 </span>
               </td>
 
-              {/* Assigned to */}
-              <td className="table-td" style={{ whiteSpace: 'nowrap' }}>
+              <td className="table-td task-assignee-cell">
                 {task.assignedTo ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <div
                       className="flex items-center justify-center text-[11px] font-bold text-white shrink-0"
                       style={{
@@ -118,24 +113,23 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                       }}>
                       {task.assignedTo.name?.[0]?.toUpperCase()}
                     </div>
-                    <span style={{ color: '#E5E2E1' }}>{task.assignedTo.name}</span>
+                    <span className="task-assignee-name truncate" style={{ color: 'var(--theme-text-primary)' }}>
+                      {task.assignedTo.name}
+                    </span>
                   </div>
                 ) : (
-                  <span style={{ color: '#4B5563', fontSize: '13px' }}>Unassigned</span>
+                  <span style={{ color: 'var(--theme-text-muted)', fontSize: '13px' }}>Unassigned</span>
                 )}
               </td>
 
-              {/* Due date */}
-              <td className="table-td" style={{ color: '#6B7280', whiteSpace: 'nowrap' }}>
+              <td className="table-td" style={{ color: 'var(--theme-text-muted)', whiteSpace: 'nowrap' }}>
                 {fmtDate(task.dueDate)}
               </td>
 
-              {/* Created */}
-              <td className="table-td" style={{ color: '#4B5563', whiteSpace: 'nowrap', fontSize: '12.5px' }}>
+              <td className="table-td" style={{ color: 'var(--theme-text-muted)', whiteSpace: 'nowrap', fontSize: '12.5px' }}>
                 {fmtDate(task.createdAt)}
               </td>
 
-              {/* Actions */}
               <td className="table-td">
                 <div className="flex gap-1.5">
                   <button

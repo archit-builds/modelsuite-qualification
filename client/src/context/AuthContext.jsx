@@ -1,9 +1,8 @@
-﻿import { createContext, useContext, useState } from 'react';
-
-const AuthContext = createContext(null);
+import { useState } from 'react';
+import AuthContext from './AuthContextValue';
 
 export const AuthProvider = ({ children }) => {
-  // — if token is expired, user stays "logged in" until a request fails
+  // If the token is expired, the user stays logged in until a request fails.
   const [user, setUser] = useState(() => {
     const stored = localStorage.getItem('user');
     return stored ? JSON.parse(stored) : null;
@@ -26,4 +25,4 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+

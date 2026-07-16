@@ -5,7 +5,7 @@ import CreateTaskModal from '../../components/admin/CreateTaskModal';
 import EditTaskModal from '../../components/admin/EditTaskModal';
 import { fetchAllTasks } from '../../api/tasks';
 
-/* ── Search icon ── */
+/* â”€â”€ Search icon â”€â”€ */
 const IconSearch = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="8.5" cy="8.5" r="5.5"/>
@@ -13,7 +13,7 @@ const IconSearch = () => (
   </svg>
 );
 
-/* ── Plus icon ── */
+/* â”€â”€ Plus icon â”€â”€ */
 const IconPlus = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <path d="M10 4v12M4 10h12"/>
@@ -47,10 +47,10 @@ const AdminDashboard = () => {
   };
 
   const statCards = [
-    { label: 'Total Tasks', value: stats.total,     colorClass: 'stat-card-default', valueColor: '#E5E2E1' },
-    { label: 'Open',        value: stats.open,      colorClass: 'stat-card-blue',    valueColor: '#60A5FA' },
-    { label: 'Submitted',   value: stats.submitted, colorClass: 'stat-card-info',    valueColor: '#60A5FA' },
-    { label: 'Approved',    value: stats.approved,  colorClass: 'stat-card-green',   valueColor: '#34D399' },
+    { label: 'Total Tasks', value: stats.total,     colorClass: 'stat-card-default', valueColor: 'var(--theme-text-primary)' },
+    { label: 'Open',        value: stats.open,      colorClass: 'stat-card-blue',    valueColor: 'var(--theme-primary)' },
+    { label: 'Submitted',   value: stats.submitted, colorClass: 'stat-card-info',    valueColor: 'var(--theme-primary)' },
+    { label: 'Approved',    value: stats.approved,  colorClass: 'stat-card-green',   valueColor: 'var(--theme-success)' },
   ];
 
   /* Filter tasks */
@@ -63,19 +63,19 @@ const AdminDashboard = () => {
   });
 
   return (
-    <div className="flex min-h-screen" style={{ background: '#050505' }}>
+    <div className="flex min-h-screen" style={{ background: 'var(--theme-bg-dark)' }}>
       <Sidebar />
 
-      <main className="ml-[240px] flex-1 px-8 py-8" style={{ maxWidth: 'calc(100vw - 240px)' }}>
+      <main className="w-full md:ml-[240px] md:max-w-[calc(100vw-240px)] min-w-0 flex-1 px-4 py-4 md:px-8 md:py-8">
 
         {/* Page header */}
         <div className="flex items-center justify-between mb-7 page-section">
-          <div>
+          <div className="pl-12 md:pl-0">
             <h1 className="font-display text-[22px] font-semibold tracking-tight"
-              style={{ color: '#F0F0F0', fontFamily: 'Poppins, sans-serif' }}>
+              style={{ color: 'var(--theme-text-primary)', fontFamily: 'Poppins, sans-serif' }}>
               Task Management
             </h1>
-            <p className="mt-0.5 text-[13px]" style={{ color: '#6B7280' }}>
+            <p className="mt-0.5 text-[13px]" style={{ color: 'var(--theme-text-muted)' }}>
               Create, assign, and track all tasks across your talent pool.
             </p>
           </div>
@@ -89,11 +89,11 @@ const AdminDashboard = () => {
         </div>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-4 gap-4 mb-6 page-section">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 page-section">
           {statCards.map(({ label, value, colorClass, valueColor }) => (
             <div key={label} className={`stat-card ${colorClass}`}>
               <span className="block text-[10.5px] font-semibold uppercase tracking-[0.08em] mb-3"
-                style={{ color: '#4B5563', fontFamily: 'Inter, sans-serif' }}>
+                style={{ color: 'var(--theme-text-muted)', fontFamily: 'Inter, sans-serif' }}>
                 {label}
               </span>
               <span className="block text-[32px] font-bold leading-none"
@@ -107,32 +107,32 @@ const AdminDashboard = () => {
         {/* Tasks table */}
         <div className="tasks-container page-section">
           {/* Table toolbar */}
-          <div className="table-header-bar">
+          <div className="table-header-bar flex-col sm:flex-row items-start sm:items-center">
             <div className="flex items-center gap-2">
               <h2 className="text-[15px] font-semibold"
-                style={{ color: '#E5E2E1', fontFamily: 'Poppins, sans-serif' }}>
+                style={{ color: 'var(--theme-text-primary)', fontFamily: 'Poppins, sans-serif' }}>
                 All Tasks
               </h2>
               <span className="text-[11px] px-2 py-0.5 rounded-full"
                 style={{
-                  background: 'rgba(255,255,255,0.06)',
-                  color: '#6B7280',
-                  border: '1px solid rgba(255,255,255,0.09)',
+                  background: 'var(--theme-bg-input)',
+                  color: 'var(--theme-text-muted)',
+                  border: '1px solid var(--theme-border)',
                   fontFamily: 'Inter, sans-serif',
                 }}>
                 {filteredTasks.length} {filteredTasks.length === 1 ? 'task' : 'tasks'}
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
               {/* Search */}
               <div className="relative">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: '#4B5563' }}>
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--theme-text-muted)' }}>
                   <IconSearch />
                 </span>
                 <input
                   type="text"
-                  placeholder="Search tasks…"
+                  placeholder="Search tasksâ€¦"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="search-input-glass"
